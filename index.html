@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; img-src 'self' data:; style-src 'self'; connect-src 'none'; frame-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Sillage · Duo</title><link rel="stylesheet" href="duo.css"><script defer src="centre.js"></script></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="13" rx="1.5"/><path d="M12 16v4m-5 .5h10M6 12l4-4 4 3 4-4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 6Q4 6 3.2 9L1.7 16Q1 20 4.7 19l4-3h6.6l4 3q3.7 1 3-3l-1.5-7Q20 6 17 6z"/><path d="M7 9v4m-2-2h4m6 1h.5m2-2h.5"/></symbol>
+<symbol id="i-ligne" viewBox="0 0 24 24"><path d="M4 20V4m0 16h17M8 14l4-5 3 2 5-6M16 5h4v4"/></symbol>
+<symbol id="i-maj" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 1 0 20 15M20 3v6h-6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6"/><path d="M12 1v2m11 9h-2m-9 11v-2M1 12h2m2-7 1.4 1.4M19 19l-1.4-1.4M5 19l1.4-1.4M19 5l-1.4 1.4"/></symbol>
+<symbol id="i-lune" viewBox="0 0 24 24"><path d="M22 13A9.6 9.6 0 1 1 11 2a8.6 8.6 0 0 0 11 11zM17 2v6m-3-3h6"/></symbol>
+<symbol id="i-fleche" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="16" rx="4"/><path d="M5 11h14M5 6h14m-7 0v5m-4 3h1m6 0h1m-8 4-3 4m11-4 3 4m-12-2h10"/></symbol>
+</defs></svg>
+<header><div class="page entete">
+<div class="marque"><svg class="logo" viewBox="0 0 42 38" aria-hidden="true"><path stroke="#91ddff" d="M4 28 16 8c5-8 16-6 16 3 0 4-3 7-6 9l-7 5"/><path stroke="#ffbf78" d="m38 10-12 20c-5 8-16 6-16-3 0-4 3-7 6-9l7-5"/></svg><strong>Sillage</strong><span>DUO</span></div>
+<nav aria-label="Outils">
+<button data-onglet="postes" aria-pressed="true"><svg><use href="#i-pc"/></svg>Postes</button>
+<button data-onglet="jeu" aria-pressed="false"><svg><use href="#i-play"/></svg>Jeu à distance</button>
+<button data-onglet="simulation" aria-pressed="false"><svg><use href="#i-ligne"/></svg>Simulations</button>
+</nav>
+<div class="etat"><i></i><span id="etat" role="status">Local</span></div>
+</div></header>
+<main class="page">
+<section id="postes">
+<div class="titre"><div><div class="rubrique">Réseau privé</div><h1>Mes ordinateurs</h1></div>
+<button id="actualiser" type="button" class="secondaire"><svg><use href="#i-maj"/></svg>Actualiser</button></div>
+<div class="postes">
+<div class="materiel"><div id="local"></div><div id="distant" hidden></div></div>
+<aside class="panneau connexion">
+<div class="frise" aria-hidden="true">
+<svg viewBox="0 0 380 92">
+<defs>
+<linearGradient id="lien"><stop offset="0" stop-color="#6acbff"/><stop offset=".5" stop-color="#eef3ef"/><stop offset="1" stop-color="#ffa058"/></linearGradient>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#7892a7" opacity=".48"/></pattern>
+</defs>
+<rect width="380" height="92" fill="url(#dots)" stroke="none"/>
+<g stroke="url(#lien)" stroke-width="1"><path d="M83 47C142-17 230 104 297 47" opacity=".4"/>
+<path d="M83 47C136 106 244-14 297 47" opacity=".5"/><path d="M83 47C150 7 230 84 297 47"/>
+<path d="M83 47C136 88 244 6 297 47" stroke-dasharray="4 4"/></g>
+<circle cx="190" cy="47" r="4" fill="#fbfaff" stroke="#fcf5da"/>
+<g stroke="#86d5fa"><rect x="36" y="31" width="39" height="25" rx="3"/><path d="M31 61h49m-46 0 4 3h35l4-3M44 50l6-6 7 3 9-9"/></g>
+<g stroke="#fabc82"><rect x="305" y="31" width="39" height="25" rx="3"/><path d="M300 61h49m-46 0 4 3h35l4-3m-25-20h7m-12 7h17"/></g></svg>
+</div>
+<h2 id="titreLien">Relier les deux PC</h2>
+<p id="infoLien">Lance Duo sur chaque PC, puis choisis son rôle pour les calculs.</p>
+<div id="preparer">
+<div class="seg" aria-label="Rôle de cet ordinateur">
+<button id="piloter" aria-pressed="true">Piloter ici</button><button id="inviter" aria-pressed="false">Partager le calcul</button>
+</div>
+<label>Réseau de ce PC<select id="interface"></select></label>
+<div id="client">
+<label>Adresse du second PC<input id="adresse" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.24" maxlength="15" spellcheck="false"></label>
+<label>Code affiché par Duo<input id="code" type="text" autocomplete="off" spellcheck="false" maxlength="55" placeholder="8 groupes de 4 caractères"></label>
+<button id="joindre" class="action large" disabled>Relier les postes <svg><use href="#i-fleche"/></svg></button>
+</div>
+<div id="serveur" hidden><p>Si cet ordinateur va exécuter la moitié des scénarios, génère ici un code valable quatre minutes. Garde cette fenêtre ouverte.</p>
+<button id="attendre" class="action large">Créer une invitation</button></div>
+<div id="aucun" hidden>Branche un câble réseau ou connecte les deux appareils au même réseau privé, puis clique sur Actualiser.</div>
+</div>
+<div id="liaison" hidden>
+<div id="invitation" hidden><label>Adresse à saisir sur le premier PC<output id="ipLocal"></output></label><label>Code de liaison temporaire<output id="cle"></output></label></div>
+<div id="confirmation" hidden><output id="chiffres"></output><p>Ces six chiffres doivent être identiques sur les deux écrans.</p><button id="accepter" class="action large">Les chiffres correspondent</button></div>
+<div id="actif" hidden>
+<dl><div><dt>Aller-retour</dt><dd id="latence">—</dd></div><div><dt>Réseau</dt><dd id="typeLien">—</dd></div><div><dt>Accès</dt><dd id="sens">—</dd></div></dl>
+<p>Le délai affiché concerne la liaison Duo. Moonlight mesure le délai du jeu pendant la diffusion.</p>
+<button class="action large" id="versCalcul">Ouvrir les simulations</button>
+</div>
+<button class="secondaire large" id="quitter">Annuler</button>
+</div>
+<p class="alerte" role="alert" id="erreur" hidden></p>
+<div class="prive"><svg><use href="#i-lock"/></svg><p id="confidentialite">Sur ton réseau de confiance uniquement. Après accord, Duo échange les caractéristiques des PC, les mesures et les résultats des six essais.</p></div>
+</aside>
+</div></section>
+<section id="jeu" hidden>
+<div class="titre"><div><div class="rubrique">Diffusion locale</div><h1>Jouer à distance</h1></div>
+<button type="button" class="secondaire" data-outil="aide">Guide Moonlight ↗</button></div>
+<div class="dualite">
+<article class="panneau lecture chaud">
+<div class="embleme"><svg><use href="#i-sun"/></svg><span>01 &nbsp; / &nbsp; HÔTE</span></div>
+<h2>Le PC qui exécute le jeu</h2>
+<p>Branche le PC hôte sur le secteur et, si possible, à la box par Ethernet. Installe ton jeu et Sunshine sur cet ordinateur.</p>
+<ol><li>Ouvre Sunshine depuis son menu Windows. Crée tes identifiants locaux et garde-les sur le PC hôte.</li><li>Quand Moonlight affichera un code, saisis-le dans l’onglet PIN de Sunshine. Vérifie que la demande vient bien du PC client.</li></ol>
+<button class="secondaire large" data-outil="hote" id="sunshine">Sunshine sur le PC hôte ↗</button>
+</article>
+<article class="panneau lecture froid">
+<div class="embleme"><svg><use href="#i-lune"/></svg><span>02 &nbsp; / &nbsp; CLIENT</span></div>
+<h2>L’écran et les commandes</h2>
+<p>Sur le même réseau, ouvre Moonlight et sélectionne l’hôte ou ajoute son adresse locale. Valide le jumelage sur l’autre écran.</p>
+<ol><li>Pour le premier essai, choisis 1 920 × 1 080 à 60 images/s. Si le réseau sature, baisse le débit dans Moonlight.</li><li>Choisis Desktop et lance le jeu sur l’hôte avec son lanceur habituel.</li></ol>
+<button class="action large" data-outil="client" id="moonlight">Moonlight sur le PC client ↗</button>
+</article>
+</div>
+<article class="panneau note"><div><h3>Contrôler la fluidité</h3><p>En jeu, <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Maj</kbd> <kbd>S</kbd> affiche les statistiques de Moonlight. Compare ces valeurs aux performances affichées par le jeu sur le PC hôte.</p></div><button class="secondaire" data-outil="mesures">Documentation ↗</button></article>
+<p class="explication">Le jumelage Duo est facultatif pour jouer. La vidéo et le son viennent de l’hôte. Le client lui renvoie les commandes. Les deux mémoires restent indépendantes.</p>
+</section>
+<section id="simulation" hidden>
+<div class="titre"><div><div class="rubrique">Simulation &nbsp; / &nbsp; Ferroviaire</div><h1>Le train des deux rives</h1></div>
+<button type="button" id="calculer" class="action"><svg><use href="#i-train"/></svg><span id="libelleCalcul">Lancer les six essais</span></button></div>
+<div class="panneau courbes">
+<div class="ligne"><h2>Montées cumulées</h2><span id="avance" role="status">Prêt</span></div>
+<div id="trace"><svg id="graphe" viewBox="0 0 950 180" preserveAspectRatio="none" aria-label="Nombre de montées pendant trois jours de simulation"></svg><div id="vide">Trois cadences, deux rames, un même tracé de 18 km.</div></div>
+<div class="ligne legende"><span><i></i>Régional</span><span><i></i>Express</span><span id="duree"></span></div>
+</div>
+<div id="resultats" class="panneau resultats">
+<div class="ligne"><h2>Comparer les dessertes</h2><span id="repartition"></span></div>
+<div class="defile"><table><thead><tr><th>Train</th><th title="Intervalle de départ obtenu en secondes de simulation">Départs</th><th>Pointe</th><th>Montées</th><th>Attente moy.</th><th>Recettes</th><th>Poste</th></tr></thead><tbody id="mesures"></tbody></table></div>
+<p id="conclusion">Une ligne fictive relie deux gares, avec une journée de mise en service puis trois journées de mesure.</p>
+</div>
+<p id="regle" class="explication"></p>
+</section>
+<footer><span id="version">SILLAGE DUO</span><span id="bas">Local</span></footer>
+</main>
+</body></html>
