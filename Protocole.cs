@@ -51,8 +51,8 @@ namespace Duo {
    }
    static int Main(){
     try{
-     foreach(string ip in new[]{"203.0.113.42","0.0.0.0","255.255.255.255","192.168.3.255","localhost","172.32.0.1","::1","10.55.3.4:30","192.168.1.1/home"})Controle(!Canal.Locale(ip),"Adresse");
-     foreach(string ip in new[]{"10.0.1.6","172.16.0.7","192.168.43.5","169.254.9.9"})Controle(Canal.Locale(ip),"Adresse LAN");
+     foreach(string ip in new[]{"203.0.113.42","0.0.0.0","255.255.255.255","192.168.3.255","localhost","172.32.0.1","::1","10.55.3.4:30","192.168.1.1/home","100.128.0.1","100.63.255.1"})Controle(!Canal.Locale(ip),"Adresse");
+     foreach(string ip in new[]{"10.0.1.6","172.16.0.7","192.168.43.5","169.254.9.9","100.117.143.70","100.64.0.1"})Controle(Canal.Locale(ip),"Adresse LAN");
      fiches=(object[])new JavaScriptSerializer().DeserializeObject(File.ReadAllText("dist/comparatif.json"));
      var mal=new D((D)fiches[0]);mal["k"]=7;
      bool ok=false;try{Canal.Resultat(mal);}catch(IOException){ok=true;}

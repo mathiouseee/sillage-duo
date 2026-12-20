@@ -50,21 +50,26 @@ namespace Duo {
 #if ESSAI
      if(txt=="127.0.0.1")return true;
 #endif
-     return (b[0]==10||b[0]==192&&b[1]==168||b[0]==172&&b[1]>=16&&b[1]<=31||b[0]==169&&b[1]==254)&&b[3]!=255;
+     return (b[0]==10||b[0]==192&&b[1]==168||b[0]==172&&b[1]>=16&&b[1]<=31||b[0]==169&&b[1]==254||Tailnet(b))&&b[3]!=255;
    }
+   // Plage 100.64.0.0/10 attribuée par Tailscale à chaque appareil du compte.
+   static bool Tailnet(byte[] b){return b[0]==100&&(b[1]&0xC0)==64;}
    internal static List<D> Cartes(){
      var r=new List<D>();
 #if ESSAI
      r.Add(new D{{"ip","127.0.0.1"},{"type","Essai local"},{"masque","255.0.0.0"},{"debit",0}});
 #else
      foreach(var n in NetworkInterface.GetAllNetworkInterfaces()){
-       if(n.OperationalStatus!=OperationalStatus.Up||(n.NetworkInterfaceType!=NetworkInterfaceType.Ethernet&&n.NetworkInterfaceType!=NetworkInterfaceType.Wireless80211&&n.NetworkInterfaceType!=NetworkInterfaceType.GigabitEthernet))continue;
-       if(Regex.IsMatch(n.Description,"VPN|VirtualBox|WireGuard|Tailscale|Hyper-V|VMware|TAP-Windows",RegexOptions.IgnoreCase))continue;
+       var ts=Regex.IsMatch(n.Description+" "+n.Name,"Tailscale",RegexOptions.IgnoreCase);
+       if(n.OperationalStatus!=OperationalStatus.Up||!ts&&n.NetworkInterfaceType!=NetworkInterfaceType.Ethernet&&n.NetworkInterfaceType!=NetworkInterfaceType.Wireless80211&&n.NetworkInterfaceType!=NetworkInterfaceType.GigabitEthernet)continue;
+       if(!ts&&Regex.IsMatch(n.Description,"VPN|VirtualBox|WireGuard|Hyper-V|VMware|TAP-Windows",RegexOptions.IgnoreCase))continue;
        foreach(var a in n.GetIPProperties().UnicastAddresses){
          var ip=a.Address.ToString();
          if(!Locale(ip)||a.IPv4Mask==null)continue;
+         // Une adresse 100.64/10 n'est un réseau de confiance que sur l'adaptateur Tailscale.
+         if(ts!=Tailnet(a.Address.GetAddressBytes()))continue;
          var usb=Regex.IsMatch(n.Description,"USB4|Thunderbolt",RegexOptions.IgnoreCase);
-         r.Add(new D{{"ip",ip},{"type",usb?"USB4 / Thunderbolt":n.NetworkInterfaceType==NetworkInterfaceType.Wireless80211?"Wi-Fi":"Ethernet"},{"masque",a.IPv4Mask.ToString()},{"debit",Math.Max(0,Math.Min(100000,n.Speed/1000000))}});
+         r.Add(new D{{"ip",ip},{"type",ts?"Tailscale":usb?"USB4 / Thunderbolt":n.NetworkInterfaceType==NetworkInterfaceType.Wireless80211?"Wi-Fi":"Ethernet"},{"masque",a.IPv4Mask.ToString()},{"debit",ts?0:Math.Max(0,Math.Min(100000,n.Speed/1000000))}});
        }
      }
 #endif
@@ -80,6 +85,8 @@ namespace Duo {
      D m=toutes.FirstOrDefault(d=>(string)d["ip"]==local);
      if(m==null)return false;
      var a=IPAddress.Parse(local).GetAddressBytes();var b=IPAddress.Parse(distant).GetAddressBytes();
+     // Tailscale publie un masque /32 : tout appareil de la plage est joignable.
+     if((string)m["type"]=="Tailscale")return Tailnet(b);
      var z=IPAddress.Parse((string)m["masque"]).GetAddressBytes();
      if(z[0]!=255)return false;
      bool reseau=true,diffusion=true;

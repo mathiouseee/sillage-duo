@@ -58,7 +58,7 @@ Chaque variante utilise les mêmes douze tirages reproductibles. Une journée me
 
 ## Confidentialité
 
-Le programme commence en local. Une invitation ouvre une écoute temporaire sur l’adresse choisie, port TCP 47973. Duo utilise TLS 1.2, une empreinte de certificat de session et une confirmation visuelle. Ne pas exposer ce port sur Internet. Les deux hôtes doivent être sur le même sous-réseau IPv4. Les essais automatisés utilisent la boucle locale uniquement.
+Le programme commence en local. Une invitation ouvre une écoute temporaire sur l’adresse choisie, port TCP 47973. Duo utilise TLS 1.2, une empreinte de certificat de session et une confirmation visuelle. Ne pas exposer ce port sur Internet. Les deux hôtes doivent être sur le même sous-réseau IPv4, ou sur le même réseau Tailscale (adresses 100.64.0.0/10, adaptateur Tailscale uniquement). Les essais automatisés utilisent la boucle locale uniquement.
 
 Après accord, le partage comprend le modèle du PC, le système, le CPU, le GPU et son pilote, les compteurs d’utilisation, la mémoire et l’alimentation. Les messages de calcul ne contiennent que des scénarios prédéfinis et leurs résultats. Le protocole ne propose ni transfert de fichiers ni exécution de commande distante. [Détails et limites](SECURITY.md)
 
